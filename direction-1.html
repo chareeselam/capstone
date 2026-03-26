@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direction 1 - Ethereal / Studio Ghibli-Inspired</title>
+  <style>
+    :root {
+      --bg: #060912;
+      --panel: #0f1524;
+      --text: #eef2ff;
+      --muted: #a8b2cc;
+      --warm: #ffc978;
+      --amber: #ffb44f;
+      --green: #89c29b;
+      --lav: #8e87c8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Display", "Avenir Next", "Nunito", system-ui, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 12% 0%, rgba(255, 201, 120, 0.12), transparent 62%),
+        radial-gradient(900px 600px at 90% 15%, rgba(137, 194, 155, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    p.lead { margin: 0 0 20px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      padding: 14px;
+      backdrop-filter: blur(10px);
+    }
+    .label { font-size: 13px; color: #d6def4; margin: 0 0 10px; }
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 390 / 844;
+      border-radius: 44px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      background: #0c1221;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(220px 140px at 60% 30%, rgba(255, 210, 130, 0.25), transparent 68%),
+        radial-gradient(260px 180px at 30% 75%, rgba(137,194,155,0.25), transparent 70%),
+        linear-gradient(180deg, #101a2e 0%, #0f1a25 50%, #0a101d 100%);
+    }
+    .rainy .scene {
+      background:
+        radial-gradient(180px 120px at 50% 32%, rgba(170, 175, 220, 0.2), transparent 70%),
+        radial-gradient(220px 140px at 60% 75%, rgba(148,137,190,0.25), transparent 68%),
+        linear-gradient(180deg, #131a2e, #0f1528 60%, #0a0f1d);
+    }
+    .onboarding .scene {
+      background:
+        radial-gradient(150px 150px at 50% 45%, rgba(255,191,108,0.34), transparent 72%),
+        radial-gradient(340px 220px at 50% 55%, rgba(255,255,255,0.09), transparent 70%),
+        #081024;
+    }
+    .creature {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      width: 170px;
+      height: 130px;
+      border-radius: 70% 70% 60% 60%;
+      background:
+        radial-gradient(circle at 55% 30%, #ffdf9d, #e8a85f 70%, #ca7f42 100%);
+      filter: drop-shadow(0 0 24px rgba(255,188,92,0.42));
+    }
+    .creature::before, .creature::after {
+      content: "";
+      position: absolute;
+      width: 55px;
+      height: 62px;
+      top: -28px;
+      background: #f6c17c;
+      border-radius: 60% 60% 10% 10%;
+    }
+    .creature::before { left: 18px; transform: rotate(-16deg); }
+    .creature::after { right: 18px; transform: rotate(16deg); }
+    .sleeping .creature {
+      width: 150px;
+      height: 92px;
+      border-radius: 50px;
+      top: 62%;
+      background: radial-gradient(circle at 40% 40%, #a3aed0, #727ba9 72%, #59608a);
+      filter: drop-shadow(0 0 20px rgba(150, 160, 230, 0.25));
+    }
+    .ui {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #eef2ff;
+      font-size: 13px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 999px;
+      padding: 7px 10px;
+    }
+    .journal {
+      display: grid;
+      gap: 9px;
+      position: absolute;
+      inset: 84px 14px 14px;
+    }
+    .vignette {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: linear-gradient(130deg, rgba(143,205,159,0.35), rgba(116,135,180,0.2));
+      min-height: 74px;
+      position: relative;
+      padding: 10px;
+      font-size: 12px;
+    }
+    .vignette:nth-child(even) {
+      background: linear-gradient(130deg, rgba(113,130,186,0.35), rgba(255,199,128,0.22));
+    }
+    .widget-sm, .widget-md, .island-lg, .island-sm {
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.14);
+      overflow: hidden;
+      background: #06080f;
+      position: relative;
+    }
+    .widget-sm { width: 170px; aspect-ratio: 1 / 1; }
+    .widget-md { width: 364px; max-width: 100%; aspect-ratio: 364 / 170; }
+    .island-lg { width: 360px; max-width: 100%; aspect-ratio: 360 / 84; border-radius: 40px; }
+    .island-sm { width: 126px; aspect-ratio: 126 / 37; border-radius: 22px; }
+    .wfox {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 64px;
+      height: 46px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 50% 30%, #ffdd9e, #d89457 70%);
+      box-shadow: 0 0 20px rgba(255,188,92,0.4);
+    }
+    .wtext {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      font-size: 12px;
+      color: #f9f5ed;
+    }
+    .right-msg {
+      position: absolute;
+      left: 48%;
+      right: 14px;
+      top: 42px;
+      color: #fff8ea;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    .island-face {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 30px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 45% 40%, #ffdca0, #c9874a 72%);
+      box-shadow: 0 0 12px rgba(255,190,100,0.35);
+    }
+    .island-text {
+      position: absolute;
+      left: 64px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f0f3ff;
+      font-size: 13px;
+    }
+    .dot {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8ea2ff;
+      box-shadow: 0 0 10px #8ea2ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Direction 1: Ethereal / Studio Ghibli-Inspired</h1>
+  <p class="lead">Soft watercolor atmospheres, warm glow, dreamy dark mode, and a luminous fox companion.</p>
+
+  <div class="grid">
+    <section class="card">
+      <p class="label">App — Home (Thriving)</p>
+      <div class="phone">
+        <div class="scene"></div>
+        <div class="creature"></div>
+        <div class="ui"><span class="pill">❤</span><span class="pill">Feeling curious today</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Home (Low Energy)</p>
+      <div class="phone rainy sleeping">
+        <div class="scene"></div>
+        <div class="creature"></div>
+        <div class="ui"><span class="pill">☾</span><span class="pill">Resting in a cozy hollow</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Onboarding / Creature Genesis</p>
+      <div class="phone onboarding">
+        <div class="scene"></div>
+        <div class="ui" style="top: 44%; bottom: auto; justify-content: center;">
+          <span class="pill">Your creature is forming...</span>
+        </div>
+        <div class="ui" style="top: 52%; bottom: auto; justify-content: center;">
+          <span class="pill">○ ○ ◔ ○</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Weekly Journal</p>
+      <div class="phone">
+        <div class="scene"></div>
+        <div class="ui" style="top: 20px; bottom: auto; justify-content: flex-start;">
+          <span class="pill">Weekly Journal</span>
+        </div>
+        <div class="journal">
+          <div class="vignette">Mon · Lush clearing · 2h 15m</div>
+          <div class="vignette">Tue · Misty grove · 1h 52m</div>
+          <div class="vignette">Wed · Rainy nook · 3h 04m</div>
+          <div class="vignette">Thu · Sunrise glade · 1h 31m</div>
+          <div class="vignette">Fri · Firefly dusk · 2h 42m</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Widget — Small 2x2 (170x170)</p>
+      <div class="widget-sm">
+        <div class="wfox"></div>
+        <div class="wtext">Feeling curious today</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Widget — Medium 4x2 (364x170)</p>
+      <div class="widget-md">
+        <div class="wfox" style="left: 20px; top: 36px; width: 98px; height: 70px;"></div>
+        <div class="right-msg">You had a great morning - I found something new</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Dynamic Island — Expanded (360x84)</p>
+      <div class="island-lg">
+        <div class="island-face"></div>
+        <div class="island-text">Instagram - 25 min</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Dynamic Island — Compact (126x37)</p>
+      <div class="island-sm">
+        <div class="island-face" style="width: 24px; height: 18px; left: 8px;"></div>
+        <div class="dot"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

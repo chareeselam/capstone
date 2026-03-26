@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direction 3 - Tactile / Clay and Paper Craft</title>
+  <style>
+    :root {
+      --cream: #f4ebdc;
+      --terracotta: #bd7e5f;
+      --sage: #889d75;
+      --mustard: #cda654;
+      --ink: #3f352f;
+      --muted: #73655d;
+      --black: #050505;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "SF Pro Display", system-ui, sans-serif;
+      background:
+        radial-gradient(1100px 560px at 10% 0%, rgba(189,126,95,0.2), transparent 62%),
+        radial-gradient(1000px 540px at 90% 8%, rgba(136,157,117,0.18), transparent 60%),
+        #e9ddca;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    p.lead { margin: 0 0 20px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255,255,255,0.45);
+      border: 1px solid rgba(87,65,50,0.14);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(72, 53, 42, 0.12);
+    }
+    .label { margin: 0 0 10px; color: #5f4f45; font-size: 13px; }
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 390 / 844;
+      border-radius: 44px;
+      overflow: hidden;
+      border: 1px solid rgba(87,65,50,0.22);
+      position: relative;
+      background: #f6eee2;
+      box-shadow: 0 18px 34px rgba(75, 56, 44, 0.2);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(260px 160px at 45% 30%, rgba(255, 240, 210, 0.75), transparent 65%),
+        linear-gradient(180deg, #f4e8d8, #ebdcc7);
+    }
+    .sleep .scene {
+      background:
+        radial-gradient(180px 120px at 50% 38%, rgba(255, 230, 205, 0.75), transparent 65%),
+        linear-gradient(180deg, #efe1d3, #e4d6ca);
+    }
+    .paper-hill {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 62px;
+      height: 140px;
+      border-radius: 80% 80% 20% 20%;
+      background: linear-gradient(180deg, #9db08a, #7e906e);
+      opacity: 0.86;
+    }
+    .creature {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 134px;
+      height: 120px;
+      border-radius: 48% 52% 46% 54%;
+      background:
+        radial-gradient(circle at 40% 35%, #d89b7c, #bb7f63 74%, #9f6349);
+      box-shadow:
+        inset 0 -7px 10px rgba(90,55,40,0.28),
+        0 10px 14px rgba(90,55,40,0.24);
+    }
+    .creature::before, .creature::after {
+      content: "";
+      position: absolute;
+      top: 26px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #332a27;
+    }
+    .creature::before { left: 42px; }
+    .creature::after { right: 42px; }
+    .sleep .creature {
+      width: 154px;
+      height: 88px;
+      border-radius: 52px;
+      top: 62%;
+      background: radial-gradient(circle at 38% 35%, #c7a49c, #ab857d 74%, #8f6f67);
+    }
+    .ui {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .chip {
+      background: rgba(255,255,255,0.64);
+      border: 1px solid rgba(104,80,64,0.26);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: #503f35;
+    }
+    .polaroids {
+      position: absolute;
+      inset: 90px 14px 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .shot {
+      background: #fdf7ef;
+      border: 1px solid rgba(94,74,61,0.25);
+      border-radius: 10px;
+      padding: 8px 8px 18px;
+      box-shadow: 0 6px 10px rgba(80, 58, 46, 0.13);
+      font-size: 12px;
+      color: #5a4a40;
+    }
+    .thumb {
+      height: 54px;
+      border-radius: 6px;
+      background: linear-gradient(120deg, #b7c49c, #e4be95);
+      margin-bottom: 6px;
+    }
+    .widget-sm, .widget-md, .island-lg, .island-sm {
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(89, 64, 48, 0.25);
+    }
+    .widget-sm {
+      width: 170px;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      background: var(--cream);
+    }
+    .widget-md {
+      width: 364px;
+      max-width: 100%;
+      aspect-ratio: 364 / 170;
+      border-radius: 22px;
+      background: var(--cream);
+    }
+    .island-lg {
+      width: 360px;
+      max-width: 100%;
+      aspect-ratio: 360 / 84;
+      border-radius: 40px;
+      background: var(--black);
+      border-color: rgba(255,255,255,0.16);
+    }
+    .island-sm {
+      width: 126px;
+      aspect-ratio: 126 / 37;
+      border-radius: 22px;
+      background: var(--black);
+      border-color: rgba(255,255,255,0.16);
+    }
+    .mini-clay {
+      position: absolute;
+      left: 18px;
+      top: 22px;
+      width: 56px;
+      height: 48px;
+      border-radius: 48%;
+      background: radial-gradient(circle at 45% 34%, #dca486, #b57e63 72%);
+      box-shadow: inset 0 -4px 8px rgba(85,56,42,0.25);
+    }
+    .wtext {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      color: #5c483d;
+      font-size: 13px;
+    }
+    .msg {
+      position: absolute;
+      left: 48%;
+      right: 14px;
+      top: 36px;
+      color: #5a473d;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    .house {
+      position: absolute;
+      left: 40%;
+      bottom: 22px;
+      width: 34px;
+      height: 24px;
+      background: #e8bd8f;
+      border-radius: 4px;
+      border: 1px solid rgba(90,67,51,0.34);
+    }
+    .house::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: -14px;
+      border-left: 19px solid transparent;
+      border-right: 19px solid transparent;
+      border-bottom: 14px solid #b88663;
+    }
+    .island-face {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 22px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 45% 35%, #e0ac8a, #af7a5f 70%);
+    }
+    .island-text {
+      position: absolute;
+      left: 54px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f4f0ea;
+      font-size: 13px;
+    }
+    .dot {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d5a16d;
+      box-shadow: 0 0 8px #d5a16d;
+    }
+  </style>
+</head>
+<body>
+  <h1>Direction 3: Tactile / Clay and Paper Craft</h1>
+  <p class="lead">Handmade diorama warmth with clay textures, paper props, and cozy light-mode surfaces.</p>
+
+  <div class="grid">
+    <section class="card">
+      <p class="label">App — Home (Thriving)</p>
+      <div class="phone">
+        <div class="scene"></div>
+        <div class="paper-hill"></div>
+        <div class="creature"></div>
+        <div class="ui"><span class="chip">Cheerful</span><span class="chip">Paper forest</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Home (Low Energy)</p>
+      <div class="phone sleep">
+        <div class="scene"></div>
+        <div class="paper-hill" style="background:linear-gradient(180deg,#b6a9a0,#9d8f87);"></div>
+        <div class="creature"></div>
+        <div class="ui"><span class="chip">Cozy rest</span><span class="chip">Tiny blanket mode</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Onboarding / Creature Genesis</p>
+      <div class="phone">
+        <div class="scene"></div>
+        <div class="ui" style="top: 48%; bottom: auto; justify-content: center;">
+          <span class="chip">We're crafting your companion...</span>
+        </div>
+        <div class="ui" style="top: 56%; bottom: auto; justify-content: center;">
+          <span class="chip">clay tools · felt scraps · warm lamp</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Weekly Journal</p>
+      <div class="phone">
+        <div class="scene"></div>
+        <div class="ui" style="top: 22px; bottom: auto; justify-content: flex-start;">
+          <span class="chip">Weekly Scrapbook</span>
+        </div>
+        <div class="polaroids">
+          <div class="shot"><div class="thumb"></div>Mon · sunny hill</div>
+          <div class="shot"><div class="thumb" style="background:linear-gradient(120deg,#d0beac,#b6a28f);"></div>Tue · craft room</div>
+          <div class="shot"><div class="thumb" style="background:linear-gradient(120deg,#aab997,#dec098);"></div>Wed · paper grove</div>
+          <div class="shot"><div class="thumb" style="background:linear-gradient(120deg,#cfb7a3,#8ca177);"></div>Thu · felt valley</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Widget — Small 2x2 (170x170)</p>
+      <div class="widget-sm">
+        <div class="mini-clay" style="left:58px; top:50px;"></div>
+        <div class="wtext">Good morning!</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Widget — Medium 4x2 (364x170)</p>
+      <div class="widget-md">
+        <div class="mini-clay" style="left:22px; top:56px; width:76px; height:60px;"></div>
+        <div class="house"></div>
+        <div class="msg">You've been off-screen for an hour - I built a tiny house!</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Dynamic Island — Expanded (360x84)</p>
+      <div class="island-lg">
+        <div class="island-face"></div>
+        <div class="island-text">TikTok - 15 min</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Dynamic Island — Compact (126x37)</p>
+      <div class="island-sm">
+        <div class="island-face" style="left:8px; width:18px; height:14px;"></div>
+        <div class="dot"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

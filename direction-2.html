@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direction 2 - Abstract / Generative Art</title>
+  <style>
+    :root {
+      --bg: #03040a;
+      --panel: #0a0d1a;
+      --ink: #f4f7ff;
+      --muted: #a4adc7;
+      --b: #4f7dff;
+      --v: #8b5bff;
+      --c: #ff6e8a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Display", "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 500px at 10% 0%, rgba(79, 125, 255, 0.12), transparent 65%),
+        radial-gradient(1200px 560px at 92% 8%, rgba(255, 110, 138, 0.12), transparent 62%),
+        var(--bg);
+      min-height: 100vh;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    p.lead { margin: 0 0 20px; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+      backdrop-filter: blur(8px);
+    }
+    .label { margin: 0 0 10px; color: #d7ddf7; font-size: 13px; }
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 390 / 844;
+      border-radius: 44px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      background: #070b16;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.52);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, #0a1020 0%, #080c18 100%);
+    }
+    .gridplane {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -100px;
+      height: 320px;
+      background:
+        linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(to top, rgba(255,255,255,0.06) 1px, transparent 1px) 0 0 / 22px 22px;
+      transform: perspective(420px) rotateX(68deg);
+      opacity: 0.28;
+    }
+    .creature {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 30%, rgba(255,255,255,0.9) 0 6%, transparent 30%),
+        conic-gradient(from 10deg, var(--b), var(--v), var(--c), var(--b));
+      filter: blur(0.3px) drop-shadow(0 0 24px rgba(87, 117, 255, 0.48));
+      box-shadow:
+        0 0 0 18px rgba(116, 109, 255, 0.09),
+        0 0 0 44px rgba(255, 110, 138, 0.05);
+    }
+    .low .creature {
+      width: 136px;
+      height: 136px;
+      background: conic-gradient(from 20deg, #344268, #4f5b8a, #324067, #344268);
+      box-shadow:
+        0 0 0 12px rgba(70, 88, 140, 0.08),
+        0 0 0 30px rgba(43, 58, 98, 0.05);
+      opacity: 0.8;
+    }
+    .ui {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #eff4ff;
+    }
+    .glass {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 8px 11px;
+      backdrop-filter: blur(8px);
+    }
+    .quiz {
+      position: absolute;
+      inset: 70px 14px 14px;
+      display: grid;
+      grid-template-rows: auto repeat(4, 1fr);
+      gap: 10px;
+    }
+    .swatch {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+    }
+    .swatch:nth-child(2){ background: linear-gradient(120deg, #ff8a6d, #ffdc95); }
+    .swatch:nth-child(3){ background: linear-gradient(120deg, #2b6dff, #67d2ff); }
+    .swatch:nth-child(4){ background: linear-gradient(120deg, #6f58ff, #ff5594); }
+    .swatch:nth-child(5){ background: linear-gradient(120deg, #4f7f46, #af9a63); }
+    .timeline {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 5px;
+      align-items: end;
+      height: 72px;
+    }
+    .burst {
+      border-radius: 10px;
+      background: linear-gradient(180deg, #63a3ff, #ff6e8a);
+      min-height: 10px;
+      opacity: 0.85;
+    }
+    .widget-sm, .widget-md, .island-lg, .island-sm {
+      background: #000;
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+      position: relative;
+      border-radius: 24px;
+    }
+    .widget-sm { width: 170px; aspect-ratio: 1 / 1; }
+    .widget-md { width: 364px; max-width: 100%; aspect-ratio: 364 / 170; }
+    .island-lg { width: 360px; max-width: 100%; aspect-ratio: 360 / 84; border-radius: 40px; }
+    .island-sm { width: 126px; aspect-ratio: 126 / 37; border-radius: 22px; }
+    .blob {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: conic-gradient(var(--b), var(--v), var(--c), var(--b));
+      box-shadow: 0 0 16px rgba(118, 110, 255, 0.55);
+    }
+    .readout {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f6f8ff;
+      font-size: 13px;
+    }
+    .bar {
+      margin-top: 8px;
+      width: 130px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--b), var(--c));
+    }
+    .island-cluster {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: conic-gradient(var(--b), var(--v), var(--c), var(--b));
+    }
+    .island-text {
+      position: absolute;
+      left: 54px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+    }
+    .island-progress {
+      position: absolute;
+      left: 54px;
+      right: 18px;
+      bottom: 16px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--c), rgba(255,255,255,0.3));
+    }
+    .dot {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff7ca2;
+      box-shadow: 0 0 10px #ff7ca2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Direction 2: Abstract / Generative Art</h1>
+  <p class="lead">A sentient particle sculpture with grid-based environments, glassmorphism overlays, and neon data gradients.</p>
+
+  <div class="grid">
+    <section class="card">
+      <p class="label">App — Home (Thriving)</p>
+      <div class="phone">
+        <div class="scene"></div>
+        <div class="gridplane"></div>
+        <div class="creature"></div>
+        <div class="ui"><span class="glass">Core: stable</span><span class="glass">Mood pulse</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Home (Low Energy)</p>
+      <div class="phone low">
+        <div class="scene"></div>
+        <div class="gridplane" style="opacity:0.15;"></div>
+        <div class="creature"></div>
+        <div class="ui"><span class="glass">Low particle count</span><span class="glass">Slow pulse</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Onboarding / Personality Quiz</p>
+      <div class="phone">
+        <div class="scene"></div>
+        <div class="quiz">
+          <div class="glass" style="padding:12px 14px;">Pick the palette that feels most like you</div>
+          <div class="swatch"></div>
+          <div class="swatch"></div>
+          <div class="swatch"></div>
+          <div class="swatch"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">App — Insights / Pattern Detection</p>
+      <div class="phone">
+        <div class="scene"></div>
+        <div class="creature" style="top: 28%; width:130px; height:130px;"></div>
+        <div class="ui" style="top: 43%; bottom: auto; justify-content: flex-start;">
+          <span class="glass">You pick up your phone 12 times between 2-4pm</span>
+        </div>
+        <div class="timeline">
+          <div class="burst" style="height:14px"></div><div class="burst" style="height:22px"></div><div class="burst" style="height:18px"></div><div class="burst" style="height:30px"></div>
+          <div class="burst" style="height:16px"></div><div class="burst" style="height:26px"></div><div class="burst" style="height:20px"></div><div class="burst" style="height:36px"></div>
+          <div class="burst" style="height:18px"></div><div class="burst" style="height:24px"></div><div class="burst" style="height:16px"></div><div class="burst" style="height:28px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Widget — Small 2x2 (170x170)</p>
+      <div class="widget-sm">
+        <div class="blob" style="left:54px; top:52px; width:62px; height:62px;"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Widget — Medium 4x2 (364x170)</p>
+      <div class="widget-md">
+        <div class="blob" style="left:20px; top:52px;"></div>
+        <div class="readout">
+          1h 42m today
+          <div class="bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Dynamic Island — Expanded (360x84)</p>
+      <div class="island-lg">
+        <div class="island-cluster"></div>
+        <div class="island-text">YouTube - 40 min</div>
+        <div class="island-progress"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="label">Dynamic Island — Compact (126x37)</p>
+      <div class="island-sm">
+        <div class="island-cluster" style="width:16px; height:16px; left:8px;"></div>
+        <div class="dot"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
