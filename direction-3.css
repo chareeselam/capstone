@@ -1,0 +1,380 @@
+/* ============================================
+   DIRECTION 3 — Tactile / Clay and Paper Craft
+   Animations, ambient effects, and visual polish
+   ============================================ */
+
+/* --- Paper Texture Overlay on Scene --- */
+.phone .scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+}
+
+/* --- Clay Creature Breathing --- */
+.creature {
+  animation: clayBreathe 3.8s ease-in-out infinite;
+  transform-origin: 50% 75%;
+}
+
+@keyframes clayBreathe {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow:
+      inset 0 -7px 10px rgba(90,55,40,0.28),
+      0 10px 14px rgba(90,55,40,0.24);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.03) translateY(-2px);
+    box-shadow:
+      inset 0 -7px 10px rgba(90,55,40,0.28),
+      0 14px 18px rgba(90,55,40,0.2);
+  }
+}
+
+/* Sleeping creature — subtle squish */
+.sleep .creature {
+  animation: claySleep 5.5s ease-in-out infinite !important;
+  transform-origin: 50% 60%;
+}
+
+@keyframes claySleep {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1, 1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.01, 0.98);
+  }
+}
+
+/* --- Clay Eyes Blink --- */
+.phone:not(.sleep) .creature::before,
+.phone:not(.sleep) .creature::after {
+  animation: eyeBlink 4s ease-in-out infinite;
+}
+
+.phone:not(.sleep) .creature::after {
+  animation-delay: 0.1s;
+}
+
+@keyframes eyeBlink {
+  0%, 42%, 48%, 100% { transform: scaleY(1); }
+  45%                 { transform: scaleY(0.1); }
+}
+
+/* Sleep — closed eyes */
+.sleep .creature::before,
+.sleep .creature::after {
+  height: 3px !important;
+  width: 12px !important;
+  border-radius: 2px !important;
+  top: 32px;
+}
+
+/* --- Paper Hill Parallax & Sway --- */
+.paper-hill {
+  animation: hillSway 10s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+
+@keyframes hillSway {
+  0%   { transform: scaleX(1); }
+  50%  { transform: scaleX(1.01); }
+  100% { transform: scaleX(0.995); }
+}
+
+/* --- Warm Light Flicker on Scene --- */
+.phone:not(.sleep) .scene {
+  animation: warmFlicker 7s ease-in-out infinite alternate;
+}
+
+@keyframes warmFlicker {
+  0%   { filter: brightness(1) saturate(1); }
+  50%  { filter: brightness(1.04) saturate(1.06); }
+  100% { filter: brightness(1.02) saturate(1.03); }
+}
+
+.sleep .scene {
+  animation: sleepDim 9s ease-in-out infinite alternate;
+}
+
+@keyframes sleepDim {
+  0%   { filter: brightness(0.96) saturate(0.92); }
+  100% { filter: brightness(1) saturate(0.98); }
+}
+
+/* --- Floating Dust Motes --- */
+.phone .scene::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  top: 20%;
+  left: 25%;
+  background: rgba(205, 166, 84, 0.5);
+  box-shadow:
+    0 0 3px rgba(205, 166, 84, 0.3),
+    60px 30px 0 1px rgba(189, 126, 95, 0.35),
+    60px 30px 3px rgba(189, 126, 95, 0.2),
+    140px -10px 0 0.5px rgba(136, 157, 117, 0.3),
+    140px -10px 2px rgba(136, 157, 117, 0.2),
+    30px 110px 0 1px rgba(205, 166, 84, 0.3),
+    30px 110px 3px rgba(205, 166, 84, 0.18),
+    180px 70px 0 0.5px rgba(189, 126, 95, 0.25),
+    100px 140px 0 1px rgba(136, 157, 117, 0.28),
+    100px 140px 2px rgba(136, 157, 117, 0.15);
+  animation: dustFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes dustFloat {
+  0%   { opacity: 0.3; transform: translate(0, 0); }
+  33%  { opacity: 0.7; transform: translate(2px, -4px); }
+  66%  { opacity: 0.45; transform: translate(-3px, 2px); }
+  100% { opacity: 0.6; transform: translate(1px, -1px); }
+}
+
+/* --- UI Chips — Entrance & Hover --- */
+.ui .chip {
+  animation: chipIn 0.7s ease-out both;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.ui .chip:nth-child(2) { animation-delay: 0.12s; }
+
+@keyframes chipIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ui .chip:hover {
+  background: rgba(255,255,255,0.78);
+  border-color: rgba(104,80,64,0.38);
+  box-shadow: 0 3px 10px rgba(80, 58, 46, 0.18);
+  transform: translateY(-1px);
+}
+
+/* --- Polaroid Shots — Stagger & Hover --- */
+.shot {
+  animation: polaroidDrop 0.6s ease-out both;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.shot:nth-child(1) { animation-delay: 0.1s; }
+.shot:nth-child(2) { animation-delay: 0.2s; }
+.shot:nth-child(3) { animation-delay: 0.3s; }
+.shot:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes polaroidDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.shot:hover {
+  transform: translateY(-3px) rotate(1deg);
+  box-shadow: 0 10px 18px rgba(80, 58, 46, 0.2);
+}
+
+/* Slight random tilt on polaroids at rest */
+.shot:nth-child(1) { transform: rotate(-0.5deg); }
+.shot:nth-child(2) { transform: rotate(0.8deg); }
+.shot:nth-child(3) { transform: rotate(-0.3deg); }
+.shot:nth-child(4) { transform: rotate(0.6deg); }
+
+/* --- Thumb Gradient Shimmer --- */
+.thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+  animation: thumbShimmer 4s ease-in-out infinite;
+}
+
+@keyframes thumbShimmer {
+  0%   { transform: translateX(-120%); }
+  40%, 100% { transform: translateX(120%); }
+}
+
+/* --- Mini Clay Widget Bounce --- */
+.mini-clay {
+  animation: clayWobble 4s ease-in-out infinite;
+}
+
+@keyframes clayWobble {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    box-shadow: inset 0 -4px 8px rgba(85,56,42,0.25);
+  }
+  25% { transform: scale(1.015) rotate(-1deg); }
+  75% { transform: scale(1.01) rotate(0.5deg); }
+}
+
+/* Widget text entrance */
+.wtext {
+  animation: textFade 0.8s ease-out 0.3s both;
+}
+
+.msg {
+  animation: textFade 0.8s ease-out 0.4s both;
+}
+
+@keyframes textFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- House Smoke (tiny detail) --- */
+.house::after {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  width: 8px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(189, 126, 95, 0.15);
+  animation: smoke 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes smoke {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(0) scale(0.5); }
+  40%  { opacity: 0.4; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(1.4); }
+}
+
+/* --- Dynamic Island Face Glow --- */
+.island-face {
+  animation: islandFaceGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes islandFaceGlow {
+  0%, 100% { box-shadow: 0 0 6px rgba(175, 122, 95, 0.2); }
+  50%      { box-shadow: 0 0 12px rgba(175, 122, 95, 0.4); }
+}
+
+.island-lg .island-text {
+  animation: islandTextIn 0.65s ease-out 0.15s both;
+}
+
+@keyframes islandTextIn {
+  from { opacity: 0; transform: translateY(-50%) translateX(-6px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+/* --- Dot Pulse (compact island) --- */
+.dot {
+  animation: dotWarm 2.5s ease-in-out infinite;
+}
+
+@keyframes dotWarm {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #d5a16d; }
+  50%      { opacity: 0.4; box-shadow: 0 0 4px #d5a16d; }
+}
+
+/* --- Card Hover Polish --- */
+.card {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.card:hover {
+  border-color: rgba(87, 65, 50, 0.24);
+  box-shadow: 0 16px 40px rgba(72, 53, 42, 0.2);
+  transform: translateY(-3px);
+}
+
+.card:hover .phone {
+  box-shadow: 0 22px 40px rgba(75, 56, 44, 0.28);
+}
+
+/* --- Widget / Island Hover --- */
+.widget-sm, .widget-md {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.widget-sm:hover, .widget-md:hover {
+  box-shadow: 0 10px 24px rgba(72, 53, 42, 0.2);
+  transform: translateY(-2px);
+}
+
+.island-lg, .island-sm {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.island-lg:hover, .island-sm:hover {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+/* --- Body Warm Grain Texture --- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.028'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+/* --- Page Load Entrance --- */
+h1 {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+p.lead {
+  animation: fadeUp 0.7s ease-out 0.1s both;
+}
+
+.grid {
+  animation: fadeUp 0.9s ease-out 0.18s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Onboarding — Crafting Animation --- */
+.phone:not(.sleep) .ui .chip:only-child,
+.phone .ui[style*="center"] .chip {
+  animation: chipIn 0.7s ease-out both, gentleBob 3.5s ease-in-out 0.7s infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+/* --- Warm ambient shadow on body --- */
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(189, 126, 95, 0.06), transparent);
+}
